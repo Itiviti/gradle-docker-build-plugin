@@ -19,7 +19,7 @@ class DockerBuildPlugin implements Plugin<Project> {
 
         project.tasks.withType(DockerBuildTask) { DockerBuildTask buildTask ->
             project.tasks.assemble.dependsOn(buildTask)
-            buildTask.dependsOn(DockerLintTask)
+            buildTask.dependsOn(project.tasks.withType(DockerLintTask))
             buildTask.imageName.set(project.provider { extension.fullImageName })
         }
 
